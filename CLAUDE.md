@@ -44,6 +44,15 @@ Pourquoi : selon Adam Mosseri, les signaux qui comptent le plus sur Instagram so
 
 Liste et lien trading de chaque biais : annexe de `scripts/SCRIPT_REEL_BIAIS_01_COUTS_IRRECUPERABLES.docx`. Fait : #1 coûts irrécupérables, #2 aversion à la perte.
 
+## Publication (après chaque nouveau script)
+
+1. `python3 tools/shrink_docx.py scripts/X.docx <scratchpad>/X_small.docx` puis `base64 -w0`.
+2. Connecteur Google Drive → `create_file` (contentMimeType = docx, base64Content) : Drive le convertit en Google Doc et garde les commentaires. Titre = nom du fichier sans extension. Vérifier avec `read_file_content` (includeComments) que tous les commentaires sont là.
+3. `share_file` : elyfe.pro@gmail.com (l'associé) en **writer** (Éditeur). Ne PAS ouvrir l'accès par lien (accès général « Limité »).
+4. Ajouter le lien du Doc dans le Google Sheet « nugz project », onglet **SCRIPTS**, colonne A, 1re ligne vide (une ligne par script, en puce « smart chip »). Sheet : https://docs.google.com/spreadsheets/d/1xPGYGYB6hXC9ydo0joAlNadeZZ-9x3x272Yr6dK9KAU/edit?gid=1397542777 — le connecteur Drive ne sait pas écrire dans une cellule : sans connecteur Google Sheets, donner le lien à l'utilisateur pour qu'il le colle.
+
+Publiés : #2 aversion à la perte → https://docs.google.com/document/d/1PsZN8XKN7JrQnApU9t_TV0LnVS7f3VKJN-fxQphfCN0/edit (A3). #1 déjà importé par l'utilisateur (A2).
+
 ## Montage (Claude)
 
 Entrée : `FACE.mp4`, `GAUCHE.mp4`, `DROITE.mp4` + le .docx. Transcrire avec horodatage des mots (faster-whisper, à installer avec pip), repérer « Ligne N, prise P » et « garde », découper avec les marges, assembler de 01 à N avec ffmpeg en suivant l'angle de chaque commentaire, retirer les claps. L'utilisateur fournit les animations IA et les bruitages.
