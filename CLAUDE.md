@@ -42,16 +42,17 @@ Pourquoi : selon Adam Mosseri, les signaux qui comptent le plus sur Instagram so
 
 ## Série « Ton cerveau te ment » (20 biais)
 
-Liste et lien trading de chaque biais : annexe de `scripts/SCRIPT_REEL_BIAIS_01_COUTS_IRRECUPERABLES.docx`. Fait : #1 coûts irrécupérables, #2 aversion à la perte.
+Liste et lien trading de chaque biais : annexe de `scripts/SCRIPT_REEL_BIAIS_01_COUTS_IRRECUPERABLES.docx`. Fait : #1 coûts irrécupérables, #2 aversion à la perte, #3 biais de confirmation. Prochain : #4 erreur du parieur.
 
-## Publication (après chaque nouveau script)
+## Publication — AUTOMATIQUE après chaque nouveau script (sans demander)
 
-1. `python3 tools/shrink_docx.py scripts/X.docx <scratchpad>/X_small.docx` puis `base64 -w0`.
-2. Connecteur Google Drive → `create_file` (contentMimeType = docx, base64Content) : Drive le convertit en Google Doc et garde les commentaires. Titre = nom du fichier sans extension. Vérifier avec `read_file_content` (includeComments) que tous les commentaires sont là.
-3. `share_file` : elyfe.pro@gmail.com (l'associé) en **writer** (Éditeur). Ne PAS ouvrir l'accès par lien (accès général « Limité »).
-4. Ajouter le lien du Doc dans le Google Sheet « nugz project », onglet **SCRIPTS**, colonne A, 1re ligne vide (une ligne par script, en puce « smart chip »). Sheet : https://docs.google.com/spreadsheets/d/1xPGYGYB6hXC9ydo0joAlNadeZZ-9x3x272Yr6dK9KAU/edit?gid=1397542777 — le connecteur Drive ne sait pas écrire dans une cellule : sans connecteur Google Sheets, donner le lien à l'utilisateur pour qu'il le colle.
+1. `python3 tools/shrink_docx.py scripts/X.docx <scratchpad>/X_small.docx`, puis `sha256sum` du fichier réduit.
+2. Google Drive `create_file` : contentMimeType = docx, title = nom du fichier sans extension, `base64Content` = **référence de fichier** `sha256:<hash>:<chemin absolu>` (ne jamais taper le base64). Drive convertit en Google Doc et garde les commentaires. Vérifier avec `read_file_content` (includeComments) : nb de commentaires = nb de lignes + 3.
+3. `share_file` : elyfe.pro@gmail.com (l'associé) en **writer**. Pas d'accès par lien. Vérifier avec `get_file_permissions`.
+4. Google Sheets (spreadsheetId `1xPGYGYB6hXC9ydo0joAlNadeZZ-9x3x272Yr6dK9KAU`, onglet `SCRIPTS`, sheetId 1397542777) : lire `SCRIPTS!A1:A50`, écrire dans la 1re cellule vide de la colonne A avec `update_formulas` : `=HYPERLINK("<url du doc>/edit";"<titre>")` (séparateur « ; », locale FR). ⚠️ `update_spreadsheet` (batchUpdate, smart chips) est refusé par l'API (permission denied) : utiliser HYPERLINK.
+5. Mettre à jour « Fait : » dans la section Série + la liste ci-dessous, commit + push.
 
-Publiés : #2 aversion à la perte → https://docs.google.com/document/d/1PsZN8XKN7JrQnApU9t_TV0LnVS7f3VKJN-fxQphfCN0/edit (A3). #1 déjà importé par l'utilisateur (A2).
+Publiés : A2 #1 coûts irrécupérables (importé par l'utilisateur) · A3 #2 aversion à la perte (doc 1PsZN8XKN7JrQnApU9t_TV0LnVS7f3VKJN-fxQphfCN0) · A4 #3 biais de confirmation (doc 1k4ybQgRP5GyIz0sGMejZGwqOGirxuRBaVKVR5mZHfok).
 
 ## Montage (Claude)
 
