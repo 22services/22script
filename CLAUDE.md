@@ -42,7 +42,7 @@ Pourquoi : selon Adam Mosseri, les signaux qui comptent le plus sur Instagram so
 
 ## Série « Ton cerveau te ment » (20 biais)
 
-Liste et lien trading de chaque biais : annexe de `scripts/SCRIPT_REEL_BIAIS_01_COUTS_IRRECUPERABLES.docx`. Fait : #1 coûts irrécupérables.
+Liste et lien trading de chaque biais : annexe de `scripts/SCRIPT_REEL_BIAIS_01_COUTS_IRRECUPERABLES.docx`. Fait : #1 coûts irrécupérables, #2 aversion à la perte.
 
 ## Montage (Claude)
 
