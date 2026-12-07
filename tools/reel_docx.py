@@ -191,3 +191,62 @@ def build(title, subtitle, out, props, annex=None, first_last_note='Tourne d\'ab
         annex()
     d.save(out)
     print(f'{out} : {n} lignes, ' + ', '.join(f'{a} {sum(1 for _, x in numbered if x == a)}' for a in ANGLES))
+
+
+PROMPT_BASE = ('« Vertical 9:16, pure black background with a subtle grid of glowing golden dots (#F4C430), '
+               'clean flat 2.5D motion-design style, high contrast, sharp and readable, no blur, no extra text '
+               'except the one specified, smooth camera push-in, 4 seconds. »')
+
+
+def annexe_standard(prompts, montage, hooks, facts, sources):
+    """Annexes standard : prompts IA [(plan, prompt)], montage [(temps, image, texte, son)],
+    hooks [str], facts [str], sources [str]. Le gras se note **comme ça**."""
+    def _f():
+        h('PROMPTS POUR LES ANIMATIONS IA', 1)
+        p('En anglais (les générateurs vidéo comprennent mieux). Base commune à coller au début de chaque prompt :', size=10)
+        p(PROMPT_BASE, italic=True, size=10)
+        table([list(x) for x in prompts], ['Plan', 'Prompt (à ajouter après la base)'], [3.5, 14])
+        p('**Conseil :** si un chiffre ressort mal à l\'image, génère l\'animation sans texte et ajoute le chiffre au montage, dans la police de la DA.', size=10)
+        h('TABLEAU DE MONTAGE (récap)', 1)
+        table([list(x) for x in montage], ['Temps', 'Image', 'Texte à l\'écran', 'Son'], [2.3, 4.2, 6.5, 4.5])
+        h('3 HOOKS À TESTER (même vidéo, seul le début change)', 1)
+        for x in hooks: bullet(x)
+        h('VÉRIFICATION DES FAITS (pour répondre aux commentaires)', 1)
+        for x in facts: bullet(x)
+        bullet('**Conformité :** contenu éducatif, sans broker cité ni promesse de gain. Les montants de trade sont des exemples à la 2e personne.')
+        h('SOURCES', 1)
+        for x in sources: bullet(x)
+    return _f
+
+
+# Commentaires récurrents (mêmes consignes d'un épisode à l'autre)
+def note_mot_cle(mot):
+    return [
+     '🎬 PLAN : FACE, serré.',
+     '🎭 JEU : rupture. Tu te redresses, visage neutre et sérieux, regard fixe dans l\'objectif. Aucun geste.',
+     '🗣️ VOIX : lente. 0,3 s de pause avant le nom du biais, puis tu articules chaque mot.',
+     f'✂️ MONTAGE : carton plein écran « {mot} », fond DA (noir + points #F4C430), en très gros, entièrement dans la zone sûre du 9:16. Son : « boom » grave + petit glitch.',
+    ]
+
+
+def note_virage(mot_appuye):
+    return [
+     '🎬 PLAN : FACE, serré. Graphique bien visible derrière toi.',
+     '🎭 JEU : 0,5 s de silence avant. Tu poses les deux mains à plat sur le bureau (on entend le petit bruit, c\'est voulu). Regard dur.',
+     f'🗣️ VOIX : grave, lente, chaque mot détaché. Appuie « {mot_appuye} ».',
+     '✂️ MONTAGE : punch-in brutal à 115 % + « whoosh » grave. C\'est le virage de la vidéo.',
+    ]
+
+
+def note_coupable(plan, jeu, voix, montage):
+    return ['⚠️ LIGNE COUPABLE : si la vidéo dépasse 65 s au montage, c\'est elle qu\'on enlève en premier. Tourne-la quand même.',
+            plan, jeu, voix, montage]
+
+
+def note_cta(boucle_sur, partage):
+    return [
+     '🎬 PLAN : FACE, même prise.',
+     '🎭 JEU : visage ouvert, sourcils levés. Sur « en commentaire », tu pointes du doigt vers le bas. Tu gardes le regard caméra 1 s en silence.',
+     '🗣️ VOIX : vraie question, intonation qui monte. Pas de « abonne-toi ».',
+     f'✂️ MONTAGE : fin sèche, pour que le reel boucle sur « {boucle_sur} ». Texte à l\'écran (pas à l\'oral) : « {partage} 👇 ».',
+    ]
